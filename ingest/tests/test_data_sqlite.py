@@ -1,6 +1,7 @@
 import sqlite3
 
 import pytest
+
 from data_sqlite import atomic_writer, target_path
 
 
@@ -46,11 +47,10 @@ class TestAtomicWriter:
             conn.execute("CREATE TABLE good (x INTEGER)")
             conn.commit()
 
-        with pytest.raises(RuntimeError):
-            with atomic_writer(dest) as conn:
-                conn.execute("CREATE TABLE partial (x INTEGER)")
-                conn.commit()
-                raise RuntimeError("boom")
+        with pytest.raises(RuntimeError), atomic_writer(dest) as conn:
+            conn.execute("CREATE TABLE partial (x INTEGER)")
+            conn.commit()
+            raise RuntimeError("boom")
 
         # The previous good build survives; the failed one is discarded.
         assert _tables(dest) == {"good"}

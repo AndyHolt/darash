@@ -1,4 +1,5 @@
 import pytest
+
 from tahot.morphology import (
     FunctionMarker,
     Gender,

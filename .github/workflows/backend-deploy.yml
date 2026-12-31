@@ -40,7 +40,7 @@ jobs:
 
       - name: Install ingest dependencies
         working-directory: ingest
-        run: uv sync
+        run: uv sync --locked
 
       # Build data.sqlite into the Docker build context (backend/) so the image
       # below bakes it in.
@@ -48,7 +48,7 @@ jobs:
         working-directory: ingest
         env:
           DATA_SQLITE_PATH: ${{ github.workspace }}/backend/data.sqlite
-        run: PYTHONPATH=src uv run python main.py
+        run: PYTHONPATH=src uv run --locked python main.py
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1

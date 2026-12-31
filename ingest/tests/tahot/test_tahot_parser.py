@@ -1,4 +1,5 @@
 import pytest
+
 from tahot.books import Book
 from tahot.morphology import Number, PartOfSpeech, State
 from tahot.parser import (
@@ -209,14 +210,10 @@ class TestVariants:
 
 class TestParseFile:
     def test_skips_non_data_lines_and_dedups(self, tmp_path):
-        content = "\n".join(
-            [
-                "# Gen.1.1\tsummary line, ignored",
-                "Eng (Heb) Ref & Type\tHebrew\t...header, ignored",
-                GEN_1_1_7,
-                LEV_23_38_4,
-                "",
-            ]
+        content = (
+            "# Gen.1.1\tsummary line, ignored\n"
+            "Eng (Heb) Ref & Type\tHebrew\t...header, ignored\n"
+            f"{GEN_1_1_7}\n{LEV_23_38_4}\n"
         )
         f = tmp_path / "sample.txt"
         f.write_text(content, encoding="utf-8")

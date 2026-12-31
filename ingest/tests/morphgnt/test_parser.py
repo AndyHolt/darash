@@ -1,4 +1,5 @@
 import pytest
+
 from morphgnt.parser import (
     Book,
     Case,
@@ -94,14 +95,12 @@ class TestBookFromIndex:
 class TestVerseIndexTracking:
     def test_index_increments_within_verse_and_resets_on_new_verse(self, tmp_path):
         # 3 words in verse 1:1, 2 words in verse 1:2
-        lines = "\n".join(
-            [
-                "010101 N- ----NSF- Βίβλος Βίβλος βίβλος βίβλος",
-                "010101 N- ----GSF- γενέσεως γενέσεως γενέσεως γένεσις",
-                "010101 N- ----GSM- Ἰησοῦ Ἰησοῦ Ἰησοῦ Ἰησοῦς",
-                "010102 N- ----NSM- Ἀβραὰμ Ἀβραὰμ Ἀβραάμ Ἀβραάμ",
-                "010102 V- 3AAI-S-- ἐγέννησεν ἐγέννησεν ἐγέννησε(ν) γεννάω",
-            ]
+        lines = (
+            "010101 N- ----NSF- Βίβλος Βίβλος βίβλος βίβλος\n"
+            "010101 N- ----GSF- γενέσεως γενέσεως γενέσεως γένεσις\n"
+            "010101 N- ----GSM- Ἰησοῦ Ἰησοῦ Ἰησοῦ Ἰησοῦς\n"
+            "010102 N- ----NSM- Ἀβραὰμ Ἀβραὰμ Ἀβραάμ Ἀβραάμ\n"
+            "010102 V- 3AAI-S-- ἐγέννησεν ἐγέννησεν ἐγέννησε(ν) γεννάω"
         )
         book_file = tmp_path / "test.txt"
         book_file.write_text(lines, encoding="utf-8")

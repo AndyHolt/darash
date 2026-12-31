@@ -1,6 +1,7 @@
 import sqlite3
 
 import pytest
+
 from tbesh.parser import Entry
 from tbesh.sqlite import connect, load_entries
 

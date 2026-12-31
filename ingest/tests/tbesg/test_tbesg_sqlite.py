@@ -1,6 +1,7 @@
 import sqlite3
 
 import pytest
+
 from tbesg.aliases import AlignedForm
 from tbesg.parser import Entry
 from tbesg.sqlite import connect, load_entries

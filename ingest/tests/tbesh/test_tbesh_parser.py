@@ -1,4 +1,5 @@
 import pytest
+
 from tbesh.parser import Entry, parse_tbesh_file
 
 HEADER_LINE = (
@@ -20,7 +21,7 @@ def write_file(tmp_path, contents: str, *, with_bom: bool = False) -> str:
 class TestParseTbeshFile:
     def test_round_trips_a_data_row_verbatim(self, tmp_path):
         path = write_file(
-            tmp_path, "\n".join([HEADER_LINE, DIVIDER_LINE, SAMPLE_DATA_ROW]) + "\n"
+            tmp_path, f"{HEADER_LINE}\n{DIVIDER_LINE}\n{SAMPLE_DATA_ROW}\n"
         )
 
         entries = parse_tbesh_file(path)
@@ -40,7 +41,7 @@ class TestParseTbeshFile:
 
     def test_preserves_leading_whitespace_in_meaning(self, tmp_path):
         row = SAMPLE_DATA_ROW.replace("\t1) father", "\t 1) father")
-        path = write_file(tmp_path, "\n".join([HEADER_LINE, DIVIDER_LINE, row]) + "\n")
+        path = write_file(tmp_path, f"{HEADER_LINE}\n{DIVIDER_LINE}\n{row}\n")
 
         entries = parse_tbesh_file(path)
 
@@ -49,7 +50,7 @@ class TestParseTbeshFile:
     def test_strips_bom_and_still_detects_header(self, tmp_path):
         path = write_file(
             tmp_path,
-            "\n".join([HEADER_LINE, DIVIDER_LINE, SAMPLE_DATA_ROW]) + "\n",
+            f"{HEADER_LINE}\n{DIVIDER_LINE}\n{SAMPLE_DATA_ROW}\n",
             with_bom=True,
         )
 
@@ -80,8 +81,7 @@ class TestParseTbeshFile:
         second_row = SAMPLE_DATA_ROW.replace("H0001", "H0002")
         path = write_file(
             tmp_path,
-            "\n".join([HEADER_LINE, DIVIDER_LINE, SAMPLE_DATA_ROW, "", "", second_row])
-            + "\n",
+            f"{HEADER_LINE}\n{DIVIDER_LINE}\n{SAMPLE_DATA_ROW}\n\n\n{second_row}\n",
         )
 
         entries = parse_tbesh_file(path)
@@ -92,7 +92,7 @@ class TestParseTbeshFile:
         # U+FB1D (yod with hiriq) is a composition exclusion, so NFC leaves it as
         # the yod + hiriq pair the TAHOT text spells it with.
         row = SAMPLE_DATA_ROW.replace("אָב", "יִ")
-        path = write_file(tmp_path, "\n".join([HEADER_LINE, DIVIDER_LINE, row]) + "\n")
+        path = write_file(tmp_path, f"{HEADER_LINE}\n{DIVIDER_LINE}\n{row}\n")
 
         entries = parse_tbesh_file(path)
 
@@ -100,9 +100,7 @@ class TestParseTbeshFile:
 
     def test_malformed_data_row_raises(self, tmp_path):
         bad_row = "H0001\tonly\ttwo\textra\tcols\there\tnope"  # 7 columns
-        path = write_file(
-            tmp_path, "\n".join([HEADER_LINE, DIVIDER_LINE, bad_row]) + "\n"
-        )
+        path = write_file(tmp_path, f"{HEADER_LINE}\n{DIVIDER_LINE}\n{bad_row}\n")
 
         with pytest.raises(ValueError, match="expected 8 cols, got 7"):
             parse_tbesh_file(path)

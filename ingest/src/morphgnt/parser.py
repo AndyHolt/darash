@@ -34,7 +34,7 @@ class Book(Enum):
     REVELATION = "Revelation"
 
     @classmethod
-    def from_index(cls, index: int) -> "Book":
+    def from_index(cls, index: int) -> Book:
         _books = {
             1: Book.MATTHEW,
             2: Book.MARK,
@@ -86,7 +86,7 @@ class PartOfSpeech(Enum):
     PARTICLE = "particle"
 
     @classmethod
-    def from_code(cls, code: str) -> "PartOfSpeech":
+    def from_code(cls, code: str) -> PartOfSpeech:
         _codes = {
             "A-": cls.ADJECTIVE,
             "C-": cls.CONJUNCTION,
@@ -114,7 +114,7 @@ class Person(Enum):
     THIRD = "third"
 
     @classmethod
-    def from_code(cls, code: str) -> "Person":
+    def from_code(cls, code: str) -> Person:
         _codes = {
             "-": cls.NOT_APPLICABLE,
             "1": cls.FIRST,
@@ -136,7 +136,7 @@ class Tense(Enum):
     PLUPERFECT = "pluperfect"
 
     @classmethod
-    def from_code(cls, code: str) -> "Tense":
+    def from_code(cls, code: str) -> Tense:
         _codes = {
             "-": cls.NOT_APPLICABLE,
             "P": cls.PRESENT,
@@ -158,7 +158,7 @@ class Voice(Enum):
     PASSIVE = "passive"
 
     @classmethod
-    def from_code(cls, code: str) -> "Voice":
+    def from_code(cls, code: str) -> Voice:
         _codes = {
             "-": cls.NOT_APPLICABLE,
             "A": cls.ACTIVE,
@@ -180,7 +180,7 @@ class Mood(Enum):
     PARTICIPLE = "participle"
 
     @classmethod
-    def from_code(cls, code: str) -> "Mood":
+    def from_code(cls, code: str) -> Mood:
         _codes = {
             "-": cls.NOT_APPLICABLE,
             "I": cls.INDICATIVE,
@@ -204,7 +204,7 @@ class Case(Enum):
     VOCATIVE = "vocative"
 
     @classmethod
-    def from_code(cls, code: str) -> "Case":
+    def from_code(cls, code: str) -> Case:
         _codes = {
             "-": cls.NOT_APPLICABLE,
             "N": cls.NOMINATIVE,
@@ -224,7 +224,7 @@ class Number(Enum):
     PLURAL = "plural"
 
     @classmethod
-    def from_code(cls, code: str) -> "Number":
+    def from_code(cls, code: str) -> Number:
         _codes = {"-": cls.NOT_APPLICABLE, "S": cls.SINGULAR, "P": cls.PLURAL}
         if code not in _codes:
             raise ValueError(f"Invalid number code: {code}")
@@ -238,7 +238,7 @@ class Gender(Enum):
     NEUTER = "neuter"
 
     @classmethod
-    def from_code(cls, code: str) -> "Gender":
+    def from_code(cls, code: str) -> Gender:
         _codes = {
             "-": cls.NOT_APPLICABLE,
             "M": cls.MASCULINE,
@@ -256,7 +256,7 @@ class Degree(Enum):
     SUPERLATIVE = "superlative"
 
     @classmethod
-    def from_code(cls, code: str) -> "Degree":
+    def from_code(cls, code: str) -> Degree:
         _codes = {"-": cls.NOT_APPLICABLE, "C": cls.COMPARATIVE, "S": cls.SUPERLATIVE}
         if code not in _codes:
             raise ValueError(f"Invalid degree code: {code}")
@@ -295,7 +295,7 @@ class Word:
     paragraph_id: int = 0
 
     @classmethod
-    def from_line(cls, line: str, word_in_verse: int) -> "Word":
+    def from_line(cls, line: str, word_in_verse: int) -> Word:
         parts = line.split()
 
         if len(parts) != 7:

@@ -1,6 +1,7 @@
 import logging
 
 import pytest
+
 from tahot.parser import Word
 from tbesh.parser import Entry
 from tbesh.validate import CoverageError, validate_coverage
