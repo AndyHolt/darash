@@ -23,12 +23,7 @@ export type Tense = "present" | "imperfect" | "future" | "aorist" | "perfect" | 
 export type Voice = "active" | "middle" | "passive";
 
 export type Mood =
-  | "indicative"
-  | "imperative"
-  | "subjunctive"
-  | "optative"
-  | "infinitive"
-  | "participle";
+  "indicative" | "imperative" | "subjunctive" | "optative" | "infinitive" | "participle";
 
 export type Case = "nominative" | "genitive" | "dative" | "accusative" | "vocative";
 
