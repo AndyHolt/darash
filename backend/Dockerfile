@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1
 
 # Pin the builder to the native build platform and cross-compile to the target
 # arch (TARGETOS/TARGETARCH, supplied by buildx). CGO_ENABLED=0 makes the Go
@@ -20,17 +20,20 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build \
     -o /out/backend \
     ./
 
+# Declare the adapter as a stage so Dependabot can track its image tag.
+FROM public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0 AS lambda-adapter
+
 # Root (not the :nonroot variant). AWS Lambda rejects distroless :nonroot with
 # Runtime.InvalidEntrypoint ("fork/exec /backend: permission denied") even though
 # the identical image runs fine as nonroot on ECS. Lambda isolates each function
 # in its own microVM, so running as root in-container is standard there.
-FROM gcr.io/distroless/static-debian12
+FROM gcr.io/distroless/static-debian13
 
 # AWS Lambda Web Adapter, loaded as a Lambda extension. It proxies invoke events
 # to the app's HTTP port (PORT, default 8080) so the net/http mux runs unchanged.
 # The adapter image is multi-arch, so buildx pulls the arm64 variant to match the
 # target platform.
-COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 /lambda-adapter /opt/extensions/lambda-adapter
+COPY --from=lambda-adapter /lambda-adapter /opt/extensions/lambda-adapter
 
 # Point the adapter's readiness probe at the real 200 route (default is /,
 # which the app does not serve).
