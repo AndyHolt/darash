@@ -5,7 +5,7 @@
 # build a pure cross-compile, so the arm64 image is produced without emulating
 # the builder under QEMU — only the runtime stage below is the target arch, and
 # it does COPY-only work, which needs no emulation.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
 
 WORKDIR /src
 

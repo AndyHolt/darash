@@ -1,6 +1,6 @@
 module github.com/AndyHolt/darash/backend
 
-go 1.26.1
+go 1.27.5
 
 require modernc.org/sqlite v1.64.0
 
