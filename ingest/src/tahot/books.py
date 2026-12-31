@@ -49,7 +49,7 @@ class Book(Enum):
     MALACHI = "Malachi"
 
     @classmethod
-    def from_code(cls, code: str) -> "Book":
+    def from_code(cls, code: str) -> Book:
         try:
             return _CODES[code]
         except KeyError:

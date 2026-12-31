@@ -35,7 +35,7 @@ class Language(Enum):
     ARAMAIC = "Aramaic"
 
     @classmethod
-    def from_prefix(cls, char: str) -> "Language":
+    def from_prefix(cls, char: str) -> Language:
         if char == "H":
             return cls.HEBREW
         if char == "A":
@@ -56,7 +56,7 @@ class PartOfSpeech(Enum):
     VERB = "verb"
 
     @classmethod
-    def from_code(cls, char: str) -> "PartOfSpeech":
+    def from_code(cls, char: str) -> PartOfSpeech:
         # Case-significant: 'C' regular conjunction vs 'c' sequential vav.
         try:
             return _PARTS_OF_SPEECH[char]
@@ -113,7 +113,7 @@ class Person(Enum):
     THIRD = "third"
 
     @classmethod
-    def from_code(cls, char: str) -> "Person":
+    def from_code(cls, char: str) -> Person:
         try:
             return {"1": cls.FIRST, "2": cls.SECOND, "3": cls.THIRD}[char]
         except KeyError:
@@ -128,7 +128,7 @@ class Gender(Enum):
     BOTH = "both"
 
     @classmethod
-    def from_code(cls, char: str) -> "Gender":
+    def from_code(cls, char: str) -> Gender:
         try:
             return {
                 "m": cls.MASCULINE,
@@ -147,7 +147,7 @@ class Number(Enum):
     DUAL = "dual"
 
     @classmethod
-    def from_code(cls, char: str) -> "Number":
+    def from_code(cls, char: str) -> Number:
         try:
             return {"s": cls.SINGULAR, "p": cls.PLURAL, "d": cls.DUAL}[char]
         except KeyError:
@@ -161,7 +161,7 @@ class State(Enum):
     DETERMINED = "determined"
 
     @classmethod
-    def from_code(cls, char: str) -> "State":
+    def from_code(cls, char: str) -> State:
         try:
             return {
                 "a": cls.ABSOLUTE,
@@ -181,7 +181,7 @@ class FunctionMarker(Enum):
     RELATED = "related"
 
     @classmethod
-    def from_code(cls, char: str) -> "FunctionMarker":
+    def from_code(cls, char: str) -> FunctionMarker:
         try:
             return {
                 "o": cls.OBJECT,

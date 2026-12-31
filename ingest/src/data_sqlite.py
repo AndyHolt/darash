@@ -15,7 +15,7 @@ import os
 import shutil
 import sqlite3
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -30,7 +30,7 @@ def target_path() -> Path:
 
 
 @contextmanager
-def atomic_writer(path: Path | None = None) -> Iterator[sqlite3.Connection]:
+def atomic_writer(path: Path | None = None) -> Generator[sqlite3.Connection]:
     """Yield a connection to a temp DB, renamed onto `path` only on clean exit.
 
     On any exception the temp file is discarded and the existing target is left

@@ -1,17 +1,16 @@
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import { CORPORA } from "@/bible/corpora";
 import { GoToDefaultPassageButton } from "@/components/GoToDefaultPassageButton";
 import { HttpError } from "@/lib/http-error";
 
-export interface TahotPassageErrorProps {
-  error: Error;
-}
+type TahotPassageErrorProps = Pick<ErrorComponentProps, "error">;
 
 interface ErrorContent {
   title: string;
   description: string;
 }
 
-function errorContent(error: Error): ErrorContent {
+function errorContent(error: unknown): ErrorContent {
   if (error instanceof HttpError && error.status === 400) {
     return {
       title: "That passage reference isn't valid",
@@ -26,7 +25,10 @@ function errorContent(error: Error): ErrorContent {
   }
   return {
     title: "Couldn't load passage",
-    description: `Something went wrong loading this passage (${error.message}).`,
+    description:
+      error instanceof Error
+        ? `Something went wrong loading this passage (${error.message}).`
+        : "Something went wrong loading this passage.",
   };
 }
 

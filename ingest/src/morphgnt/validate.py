@@ -17,6 +17,8 @@ Two checks:
    exactly.
 """
 
+from itertools import pairwise
+
 from morphgnt.fetch import ParagraphRange, TokenRow
 from morphgnt.parser import Word
 
@@ -65,7 +67,7 @@ def validate_paragraphs(paragraphs: list[ParagraphRange], n_words: int) -> None:
             f"paragraphs.txt does not end at token {n_words} "
             f"(got {paragraphs[-1].end_token_id})"
         )
-    for prev, curr in zip(paragraphs, paragraphs[1:]):
+    for prev, curr in pairwise(paragraphs):
         if prev.end_token_id + 1 != curr.start_token_id:
             raise AlignmentError(
                 f"non-contiguous paragraphs: {prev.paragraph_id} ends at "

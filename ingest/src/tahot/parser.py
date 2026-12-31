@@ -82,7 +82,7 @@ class Word:
     id: int = 0
 
     @classmethod
-    def from_line(cls, line: str) -> "Word":
+    def from_line(cls, line: str) -> Word:
         cols = line.rstrip("\n").split("\t")
         if len(cols) < 12:
             cols += [""] * (12 - len(cols))

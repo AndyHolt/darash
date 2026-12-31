@@ -9,20 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TahotRouteImport } from './routes/tahot'
-import { Route as SblgntRouteImport } from './routes/sblgnt'
 import { Route as AppRouteImport } from './routes/_app'
-import { Route as TahotIndexRouteImport } from './routes/tahot.index'
-import { Route as SblgntIndexRouteImport } from './routes/sblgnt.index'
+import { Route as SblgntRouteImport } from './routes/sblgnt'
+import { Route as TahotRouteImport } from './routes/tahot'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
-import { Route as TahotPassageRefRouteImport } from './routes/tahot.$passageRef'
-import { Route as SblgntPassageRefRouteImport } from './routes/sblgnt.$passageRef'
-import { Route as AppSourcesRouteImport } from './routes/_app.sources'
 import { Route as AppAboutRouteImport } from './routes/_app.about'
+import { Route as AppSourcesRouteImport } from './routes/_app.sources'
+import { Route as SblgntIndexRouteImport } from './routes/sblgnt.index'
+import { Route as SblgntPassageRefRouteImport } from './routes/sblgnt.$passageRef'
+import { Route as TahotIndexRouteImport } from './routes/tahot.index'
+import { Route as TahotPassageRefRouteImport } from './routes/tahot.$passageRef'
 
-const TahotRoute = TahotRouteImport.update({
-  id: '/tahot',
-  path: '/tahot',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SblgntRoute = SblgntRouteImport.update({
@@ -30,44 +29,45 @@ const SblgntRoute = SblgntRouteImport.update({
   path: '/sblgnt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
+const TahotRoute = TahotRouteImport.update({
+  id: '/tahot',
+  path: '/tahot',
   getParentRoute: () => rootRouteImport,
-} as any)
-const TahotIndexRoute = TahotIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => TahotRoute,
-} as any)
-const SblgntIndexRoute = SblgntIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => SblgntRoute,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
-const TahotPassageRefRoute = TahotPassageRefRouteImport.update({
-  id: '/$passageRef',
-  path: '/$passageRef',
-  getParentRoute: () => TahotRoute,
-} as any)
-const SblgntPassageRefRoute = SblgntPassageRefRouteImport.update({
-  id: '/$passageRef',
-  path: '/$passageRef',
-  getParentRoute: () => SblgntRoute,
+const AppAboutRoute = AppAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppSourcesRoute = AppSourcesRouteImport.update({
   id: '/sources',
   path: '/sources',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAboutRoute = AppAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => AppRoute,
+const SblgntIndexRoute = SblgntIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SblgntRoute,
+} as any)
+const SblgntPassageRefRoute = SblgntPassageRefRouteImport.update({
+  id: '/$passageRef',
+  path: '/$passageRef',
+  getParentRoute: () => SblgntRoute,
+} as any)
+const TahotIndexRoute = TahotIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TahotRoute,
+} as any)
+const TahotPassageRefRoute = TahotPassageRefRouteImport.update({
+  id: '/$passageRef',
+  path: '/$passageRef',
+  getParentRoute: () => TahotRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -146,11 +146,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tahot': {
-      id: '/tahot'
-      path: '/tahot'
-      fullPath: '/tahot'
-      preLoaderRoute: typeof TahotRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sblgnt': {
@@ -160,26 +160,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SblgntRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
+    '/tahot': {
+      id: '/tahot'
+      path: '/tahot'
+      fullPath: '/tahot'
+      preLoaderRoute: typeof TahotRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/tahot/': {
-      id: '/tahot/'
-      path: '/'
-      fullPath: '/tahot/'
-      preLoaderRoute: typeof TahotIndexRouteImport
-      parentRoute: typeof TahotRoute
-    }
-    '/sblgnt/': {
-      id: '/sblgnt/'
-      path: '/'
-      fullPath: '/sblgnt/'
-      preLoaderRoute: typeof SblgntIndexRouteImport
-      parentRoute: typeof SblgntRoute
     }
     '/_app/': {
       id: '/_app/'
@@ -188,19 +174,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/tahot/$passageRef': {
-      id: '/tahot/$passageRef'
-      path: '/$passageRef'
-      fullPath: '/tahot/$passageRef'
-      preLoaderRoute: typeof TahotPassageRefRouteImport
-      parentRoute: typeof TahotRoute
-    }
-    '/sblgnt/$passageRef': {
-      id: '/sblgnt/$passageRef'
-      path: '/$passageRef'
-      fullPath: '/sblgnt/$passageRef'
-      preLoaderRoute: typeof SblgntPassageRefRouteImport
-      parentRoute: typeof SblgntRoute
+    '/_app/about': {
+      id: '/_app/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AppAboutRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_app/sources': {
       id: '/_app/sources'
@@ -209,12 +188,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSourcesRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/about': {
-      id: '/_app/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AppAboutRouteImport
-      parentRoute: typeof AppRoute
+    '/sblgnt/': {
+      id: '/sblgnt/'
+      path: '/'
+      fullPath: '/sblgnt/'
+      preLoaderRoute: typeof SblgntIndexRouteImport
+      parentRoute: typeof SblgntRoute
+    }
+    '/sblgnt/$passageRef': {
+      id: '/sblgnt/$passageRef'
+      path: '/$passageRef'
+      fullPath: '/sblgnt/$passageRef'
+      preLoaderRoute: typeof SblgntPassageRefRouteImport
+      parentRoute: typeof SblgntRoute
+    }
+    '/tahot/': {
+      id: '/tahot/'
+      path: '/'
+      fullPath: '/tahot/'
+      preLoaderRoute: typeof TahotIndexRouteImport
+      parentRoute: typeof TahotRoute
+    }
+    '/tahot/$passageRef': {
+      id: '/tahot/$passageRef'
+      path: '/$passageRef'
+      fullPath: '/tahot/$passageRef'
+      preLoaderRoute: typeof TahotPassageRefRouteImport
+      parentRoute: typeof TahotRoute
     }
   }
 }
